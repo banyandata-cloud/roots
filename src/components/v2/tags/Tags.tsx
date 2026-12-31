@@ -1,5 +1,5 @@
 import { forwardRef, useRef, useState, type ChangeEvent, type KeyboardEvent } from 'react';
-import { classes } from '../utils';
+import { classes, getTestId } from '../utils';
 import Checkbox from '../checkbox/CheckBox';
 import Indicator from './assets/Indicator/Indicator';
 import TagCloseIcon from './assets/TagCloseIcon';
@@ -34,6 +34,7 @@ const Tag = forwardRef<HTMLInputElement, TagProps>((props, ref) => {
 		onInputEnter,
 		onInputClear,
 		onClick,
+		dataTestId,
 	} = props;
 
 	const isControlled = inputValue !== undefined;
@@ -88,6 +89,7 @@ const Tag = forwardRef<HTMLInputElement, TagProps>((props, ref) => {
 			<span className={styles.content}>
 				{checkbox && (
 					<Checkbox
+						dataTestId={getTestId(dataTestId, 'checkbox')}
 						size={checkboxSize}
 						{...(checked !== undefined && { checked })}
 						{...(defaultChecked !== undefined && { defaultChecked })}
@@ -109,6 +111,7 @@ const Tag = forwardRef<HTMLInputElement, TagProps>((props, ref) => {
 					<span className={styles.field} data-value={value || inputPlaceholder}>
 						<input
 							ref={inputRef}
+							data-testid={dataTestId}
 							className={styles.input}
 							type='text'
 							value={value}
@@ -127,6 +130,7 @@ const Tag = forwardRef<HTMLInputElement, TagProps>((props, ref) => {
 					type='button'
 					className={styles.close}
 					aria-label='Remove'
+					data-testid={getTestId(dataTestId, 'remove')}
 					onClick={(event) => {
 						event.stopPropagation();
 						handleClose();

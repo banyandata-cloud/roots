@@ -3,6 +3,7 @@ import { Dropdown } from './index';
 
 // Mock utils
 jest.mock('../../utils', () => ({
+	...jest.requireActual('../../utils'),
 	classes: (...args: string[]) => args.filter(Boolean).join(' '),
 }));
 
@@ -142,7 +143,7 @@ describe('Dropdown - Multi Select', () => {
 
 		expect(screen.getByText('Users')).toBeInTheDocument();
 		expect(screen.getByText('2')).toBeInTheDocument(); // Count badge
-		expect(screen.getByRole('button', { name: 'Remove 2' })).toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'Clear Users' })).toBeInTheDocument();
 	});
 
 	test('shows placeholder when no values selected', () => {
@@ -190,7 +191,7 @@ describe('Dropdown - Multi Select', () => {
 			/>
 		);
 
-		const closeButton = screen.getByRole('button', { name: 'Remove 2' });
+		const closeButton = screen.getByRole('button', { name: 'Clear Users' });
 		fireEvent.click(closeButton!);
 
 		expect(mockOnMultiSelectChange).toHaveBeenCalledWith([]);

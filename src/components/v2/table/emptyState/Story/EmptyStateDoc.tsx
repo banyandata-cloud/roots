@@ -44,6 +44,12 @@ const propsData = [
 		description: 'Additional CSS class names to apply to the root element.',
 		default: '""',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description: 'Prefix: the action button gets <dataTestId>-action.',
+		default: '-',
+	},
 ];
 
 const EmptyStateDoc = () => (

@@ -10,6 +10,7 @@ import {
 	timeToMinutes,
 	to12Hour,
 } from '../utils';
+import { useDatePickerTestId } from '../testId';
 import type { TimeOfDay } from '../types';
 import styles from './TimeSelect.module.scss';
 import type { TimeSelectProps } from './types';
@@ -20,6 +21,7 @@ import type { TimeSelectProps } from './types';
  */
 const TimeSelect = (props: TimeSelectProps): ReactElement => {
 	const { label, value, onChange, hour12, disabled = false, minExclusive, noSlotMessage } = props;
+	const getControlTestId = useDatePickerTestId();
 
 	const current = value ?? DEFAULT_TIME;
 
@@ -78,6 +80,7 @@ const TimeSelect = (props: TimeSelectProps): ReactElement => {
 					variant='simple'
 					size='sm'
 					className={styles.select}
+					dataTestId={getControlTestId(label, 'hour')}
 					options={getHourOptions(hour12)}
 					value={disabled ? '' : String(hour12 ? displayHour : current.hour)}
 					placeholder='--'
@@ -89,6 +92,7 @@ const TimeSelect = (props: TimeSelectProps): ReactElement => {
 					variant='simple'
 					size='sm'
 					className={styles.select}
+					dataTestId={getControlTestId(label, 'minute')}
 					options={getMinuteOptions(current.minute)}
 					value={disabled ? '' : String(current.minute)}
 					placeholder='--'
@@ -100,6 +104,7 @@ const TimeSelect = (props: TimeSelectProps): ReactElement => {
 						variant='simple'
 						size='sm'
 						className={classes(styles.select, styles.period)}
+						dataTestId={getControlTestId(label, 'period')}
 						options={PERIOD_OPTIONS}
 						value={disabled ? '' : period}
 						placeholder='--'

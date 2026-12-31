@@ -1,10 +1,12 @@
 import type { ReactElement } from 'react';
 import { classes } from '../../utils';
+import { useDatePickerTestId } from '../testId';
 import styles from './DayCell.module.scss';
 import type { DayCellProps } from './types';
 
 const DayCell = (props: DayCellProps): ReactElement => {
 	const { day, onSelect, onHoverEnter, onHoverLeave, size = 'md' } = props;
+	const getControlTestId = useDatePickerTestId();
 	const {
 		date,
 		inCurrentMonth,
@@ -45,6 +47,7 @@ const DayCell = (props: DayCellProps): ReactElement => {
 				aria-pressed={isSelected}
 				aria-current={isToday ? 'date' : undefined}
 				aria-label={date.toDateString()}
+				data-testid={getControlTestId(date.toDateString())}
 				onClick={() => onSelect(date)}
 				onMouseEnter={() => onHoverEnter?.(date)}
 				onMouseLeave={() => onHoverLeave?.()}

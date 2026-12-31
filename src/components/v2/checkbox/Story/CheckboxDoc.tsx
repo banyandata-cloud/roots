@@ -93,6 +93,18 @@ const propsData = [
 		description: 'Callback fired when the checkbox value changes. Receives a ChangeEvent.',
 		default: 'undefined',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description: 'data-testid of the input.',
+		default: '-',
+	},
+	{
+		prop: 'aria-label, aria-labelledby, aria-describedby',
+		type: 'string',
+		description: 'Accessible name and description, forwarded to the control.',
+		default: '-',
+	},
 ];
 
 const CheckboxDoc = () => (

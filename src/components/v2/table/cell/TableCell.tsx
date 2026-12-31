@@ -1,5 +1,5 @@
 import { forwardRef, isValidElement, useEffect, useState, type ForwardedRef } from 'react';
-import { classes } from '../../utils';
+import { classes, getTestId } from '../../utils';
 import Checkbox from '../../checkbox/CheckBox';
 import { ButtonCloseIcon, SortIcon } from '../../icons';
 import TableIconFilter from '../assets/TableIconFilter';
@@ -68,6 +68,7 @@ const TableCell = forwardRef((props: TableCellProps, ref: ForwardedRef<HTMLTable
 		filterValue,
 		tabIndex,
 		hideColumnLines,
+		dataTestId,
 	} = props;
 
 	const [sortState, setSortState] = useState<SortType>('default');
@@ -142,6 +143,7 @@ const TableCell = forwardRef((props: TableCellProps, ref: ForwardedRef<HTMLTable
 					<button
 						type='button'
 						aria-label={`Sort ${cellTitle || id}`}
+						data-testid={getTestId(dataTestId, 'sort', id)}
 						className={classes(
 							styles['icon-btn'],
 							styles['sort-btn'],
@@ -168,6 +170,7 @@ const TableCell = forwardRef((props: TableCellProps, ref: ForwardedRef<HTMLTable
 							<button
 								type='button'
 								aria-label={`Filter ${cellTitle || id}`}
+								data-testid={getTestId(dataTestId, 'filter', id)}
 								className={classes(
 									styles['icon-btn'],
 									styles['filter-btn'],
@@ -184,6 +187,7 @@ const TableCell = forwardRef((props: TableCellProps, ref: ForwardedRef<HTMLTable
 								<button
 									type='button'
 									aria-label={`Clear filter ${cellTitle || id}`}
+									data-testid={getTestId(dataTestId, 'filter', id, 'clear')}
 									className={classes(
 										styles['icon-btn'],
 										styles['filter-close-btn']
@@ -214,6 +218,7 @@ const TableCell = forwardRef((props: TableCellProps, ref: ForwardedRef<HTMLTable
 										<Checkbox
 											size='md'
 											label='All'
+											dataTestId={getTestId(dataTestId, 'filter', id, 'all')}
 											indeterminate={
 												selectedFilters.length > 0 &&
 												selectedFilters.length < filterOptions.length
@@ -242,6 +247,13 @@ const TableCell = forwardRef((props: TableCellProps, ref: ForwardedRef<HTMLTable
 											<Checkbox
 												size='md'
 												label={option}
+												dataTestId={getTestId(
+													dataTestId,
+													'filter',
+													id,
+													'option',
+													option
+												)}
 												checked={selectedFilters.includes(option)}
 												onChange={() => {
 													const next = selectedFilters.includes(option)

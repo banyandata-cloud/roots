@@ -108,3 +108,37 @@ from `--color-text-primary`, padding should be `8px 12px`, border radius `6px`,
 font size `16px`, and line height `24px`. A `font-family` declaration does not
 load the font: Plus Jakarta Sans must be supplied by the consuming application;
 otherwise the system fallback is used.
+
+## Entry points (v2)
+
+`CodeSnippet` and `RichTextEditor` bring large libraries (a syntax highlighter and tiptap), so they
+are not part of the main import:
+
+```tsx
+import { CodeSnippet } from '@banyandata-cloud/roots/code-snippet';
+import { RichTextEditor } from '@banyandata-cloud/roots/rich-text-editor';
+```
+
+Load the page or component that uses them with `React.lazy`. If the app groups `node_modules` with
+`manualChunks`, leave these two files, `@tiptap/*` and `prosemirror-*` out of the shared chunk, or
+every page downloads them anyway. `RichTextEditor` needs the `@tiptap/*` peer dependencies listed
+in [v2/package.json](v2/package.json).
+
+Entry points are defined in `rollup.config.js` (`V2_INPUT`) and in `exports` of `v2/package.json`.
+
+## Test ids and aria attributes (v2)
+
+v2 components take a `dataTestId` prop, and no `data-testid` is rendered without it.
+
+- **Single controls** (`Button`, `Link`, `Checkbox`, `Radio`, `Toggle`, `TextField`, `Dropdown`,
+  `DatePicker`, `RichTextEditor`, `CodeSnippet`) set it on the control itself. Extra controls inside them get a suffix, for example
+  `<id>-clear` and `<id>-option-<value>` in `Dropdown`.
+- **Composite components** (`Tabs`, `Pagination`, `Breadcrumbs`, `Table`, `EmptyState`) use it as a
+  prefix for the controls they render, for example `<id>-next-page`, and leave their root untagged.
+
+`Button` forwards every `aria-*` attribute and `role`. Form controls forward `aria-label`,
+`aria-labelledby` and `aria-describedby`. `Tabs` takes `aria-label` for the list and for each tab.
+
+Consumers' QA suites depend on these ids, so renaming one is a breaking change.
+[test-ids.test.tsx](src/components/v2/test-ids.test.tsx) pins them; each component's Storybook docs
+list its suffixes.

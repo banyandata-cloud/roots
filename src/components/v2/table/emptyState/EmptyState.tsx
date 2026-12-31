@@ -1,4 +1,4 @@
-import { classes } from '../../utils';
+import { classes, getTestId } from '../../utils';
 import { Button } from '../../buttons';
 import styles from './EmptyState.module.scss';
 import type { EmptyStateProps } from './types';
@@ -12,6 +12,7 @@ const EmptyState = (props: EmptyStateProps) => {
 		actionLabel = 'Retry',
 		onAction,
 		bordered = true,
+		dataTestId,
 	} = props;
 
 	return (
@@ -27,6 +28,7 @@ const EmptyState = (props: EmptyStateProps) => {
 						type='button'
 						variant='outline'
 						size='xs'
+						dataTestId={getTestId(dataTestId, 'action')}
 						title={actionLabel}
 						onClick={onAction}
 					/>

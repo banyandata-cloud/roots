@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { classes } from '../../utils';
+import { classes, getTestId } from '../../utils';
 import { Popover } from '../../popover';
 import { Checkbox } from '../../checkbox';
 import Badge from '../../badges/Badge';
@@ -61,6 +61,10 @@ const Dropdown = forwardRef<DropdownRef, DropdownProps>(
 			className,
 			id,
 			name,
+			dataTestId,
+			'aria-label': ariaLabel,
+			'aria-labelledby': ariaLabelledby,
+			'aria-describedby': ariaDescribedby,
 
 			...props
 		},
@@ -500,6 +504,13 @@ const Dropdown = forwardRef<DropdownRef, DropdownProps>(
 			}, 100);
 		};
 
+		const controlProps = {
+			dataTestId,
+			'aria-label': ariaLabel,
+			'aria-labelledby': ariaLabelledby,
+			'aria-describedby': ariaDescribedby,
+		};
+
 		// Determine the icon to use
 		const resolvedIcon = icon;
 
@@ -560,6 +571,7 @@ const Dropdown = forwardRef<DropdownRef, DropdownProps>(
 								currentSearchTags.map((tag) => (
 									<Tag
 										key={tag.id} // Use stable key to prevent re-rendering
+										dataTestId={getTestId(dataTestId, 'tag', tag.id)}
 										label={`${tag.key}:`}
 										size='sm'
 										closable={true}
@@ -706,6 +718,7 @@ const Dropdown = forwardRef<DropdownRef, DropdownProps>(
 							{/* Search Input - Now inside scrollable container */}
 							<TextField
 								ref={searchInputRef}
+								{...controlProps}
 								value={searchValue}
 								placeholder={placeholder}
 								onChange={(e) => handleSearchChange(e)}
@@ -790,6 +803,7 @@ const Dropdown = forwardRef<DropdownRef, DropdownProps>(
 						className={styles.buttonWrapper}>
 						<Button
 							ref={dropdownButtonRef}
+							{...controlProps}
 							type='button'
 							variant='ghost'
 							size={size === 'xxs' ? 'xs' : size}
@@ -815,6 +829,8 @@ const Dropdown = forwardRef<DropdownRef, DropdownProps>(
 														(disabled || readOnly) &&
 															styles.countBadgeDisabled
 													)}
+													closeLabel={`Clear ${ariaLabel || label || placeholder}`}
+													closeTestId={getTestId(dataTestId, 'clear')}
 													onClose={
 														disabled || readOnly
 															? () => {} // Show button but make it non-functional when disabled
@@ -902,6 +918,7 @@ const Dropdown = forwardRef<DropdownRef, DropdownProps>(
 								{filteredKeys.map((keyOption) => (
 									<div
 										key={keyOption.value}
+										data-testid={getTestId(dataTestId, 'key', keyOption.value)}
 										className={styles.dropdownMenuItem}
 										onClick={() => {
 											if (disabled || readOnly) return;
@@ -936,9 +953,13 @@ const Dropdown = forwardRef<DropdownRef, DropdownProps>(
 									currentSelectedValues.length > 0 &&
 									!isAllSelected;
 
+								const optionTestId = getTestId(dataTestId, 'option', option.value);
+
 								return (
 									<div
 										key={option.value}
+										// In a multi-select the id belongs to the option's checkbox.
+										data-testid={isMultiSelect ? undefined : optionTestId}
 										data-selected={isOptionSelected}
 										className={classes(
 											styles.dropdownMenuItem,
@@ -976,6 +997,8 @@ const Dropdown = forwardRef<DropdownRef, DropdownProps>(
 													<div
 														className={styles.dropdownMenuItemCheckbox}>
 														<Checkbox
+															dataTestId={optionTestId}
+															aria-label={option.label}
 															size={size === 'md' ? 'md' : 'sm'}
 															checked={isOptionSelected}
 															indeterminate={isIndeterminate}
@@ -1037,6 +1060,7 @@ const Dropdown = forwardRef<DropdownRef, DropdownProps>(
 							{tagOptions.map((option) => (
 								<div
 									key={option.value}
+									data-testid={getTestId(dataTestId, 'tag-option', option.value)}
 									className={styles.dropdownMenuItem}
 									onMouseDown={(e) => {
 										// Prevent input blur when clicking on option

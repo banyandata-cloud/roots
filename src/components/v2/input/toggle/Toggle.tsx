@@ -16,6 +16,10 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>((props, ref) => {
 		disabled,
 		size = 's',
 		readonly,
+		'aria-label': ariaLabel,
+		'aria-labelledby': ariaLabelledby,
+		'aria-describedby': ariaDescribedby,
+		dataTestId,
 	} = props;
 
 	return (
@@ -34,6 +38,10 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>((props, ref) => {
 				type='checkbox'
 				className={styles.input}
 				disabled={disabled}
+				data-testid={dataTestId}
+				aria-label={ariaLabel}
+				aria-labelledby={ariaLabelledby}
+				aria-describedby={ariaDescribedby}
 				aria-readonly={readonly || undefined}
 				{...(checked !== undefined && { checked })}
 				{...(defaultChecked !== undefined && { defaultChecked })}

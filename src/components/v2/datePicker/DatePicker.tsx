@@ -16,6 +16,7 @@ import Footer from './footer/Footer';
 import PresetPanel from './presetPanel/PresetPanel';
 import RangeBody from './rangeBody/RangeBody';
 import SingleBody from './singleBody/SingleBody';
+import { DatePickerTestIdContext } from './testId';
 import Trigger from './trigger/Trigger';
 import type { DatePickerProps } from './types';
 import { useDatePickerState } from './useDatePickerState';
@@ -29,7 +30,7 @@ import { formatDateLabel } from './utils';
  * narrow screens and the final C1 trigger visual are follow-ups (see project notes).
  */
 const DatePicker = (props: DatePickerProps): ReactElement => {
-	const { trigger, className, id } = props;
+	const { trigger, className, id, dataTestId } = props;
 	const controller = useDatePickerState(props);
 	const {
 		open,
@@ -140,61 +141,64 @@ const DatePicker = (props: DatePickerProps): ReactElement => {
 					label={triggerLabel}
 					subLabel={triggerSubLabel}
 					open={open}
+					data-testid={dataTestId}
 					{...getReferenceProps({ ref: reference })}
 				/>
 			)}
-			<Popper
-				open={open}
-				backdrop={false}
-				lockScroll={false}
-				wrapperId='v2-datepicker-portal'
-			>
-				<AnimatePresence>
-					{open && (
-						<motion.div
-							{...getFloatingProps({
-								ref: floating,
-								className: styles.popover,
-								style: { position: strategy, top: y ?? 0, left: x ?? 0 },
-							})}
-							initial={{ opacity: 0, scale: 0.98 }}
-							animate={{ opacity: 1, scale: 1 }}
-							exit={{ opacity: 0, scale: 0.98 }}
-							transition={{ duration: 0.12 }}
-						>
-							<div className={styles.body}>
-								<div className={styles.bodyInner}>
-									<PresetPanel
-										presets={presets}
-										selectedPresetId={draft.preset ?? null}
-										onSelectPreset={onSelectPreset}
-										recents={recents}
-										onSelectRecent={onSelectRecent}
-									/>
-									<div className={styles.main}>
-										{mode === 'range' ? (
-											<RangeBody controller={controller} />
-										) : (
-											<SingleBody controller={controller} />
-										)}
+			<DatePickerTestIdContext.Provider value={dataTestId}>
+				<Popper
+					open={open}
+					backdrop={false}
+					lockScroll={false}
+					wrapperId='v2-datepicker-portal'
+				>
+					<AnimatePresence>
+						{open && (
+							<motion.div
+								{...getFloatingProps({
+									ref: floating,
+									className: styles.popover,
+									style: { position: strategy, top: y ?? 0, left: x ?? 0 },
+								})}
+								initial={{ opacity: 0, scale: 0.98 }}
+								animate={{ opacity: 1, scale: 1 }}
+								exit={{ opacity: 0, scale: 0.98 }}
+								transition={{ duration: 0.12 }}
+							>
+								<div className={styles.body}>
+									<div className={styles.bodyInner}>
+										<PresetPanel
+											presets={presets}
+											selectedPresetId={draft.preset ?? null}
+											onSelectPreset={onSelectPreset}
+											recents={recents}
+											onSelectRecent={onSelectRecent}
+										/>
+										<div className={styles.main}>
+											{mode === 'range' ? (
+												<RangeBody controller={controller} />
+											) : (
+												<SingleBody controller={controller} />
+											)}
+										</div>
 									</div>
 								</div>
-							</div>
-							<Footer
-								defaultPresetOptions={defaultPresetOptions}
-								defaultPresetValue={defaultPresetId}
-								onDefaultPresetChange={setDefaultPresetId}
-								hour12={hour12}
-								onHour12Change={setHour12}
-								timeZone={timeZone}
-								onCancel={onCancel}
-								onApply={onApply}
-								applyDisabled={applyDisabled}
-							/>
-						</motion.div>
-					)}
-				</AnimatePresence>
-			</Popper>
+								<Footer
+									defaultPresetOptions={defaultPresetOptions}
+									defaultPresetValue={defaultPresetId}
+									onDefaultPresetChange={setDefaultPresetId}
+									hour12={hour12}
+									onHour12Change={setHour12}
+									timeZone={timeZone}
+									onCancel={onCancel}
+									onApply={onApply}
+									applyDisabled={applyDisabled}
+								/>
+							</motion.div>
+						)}
+					</AnimatePresence>
+				</Popper>
+			</DatePickerTestIdContext.Provider>
 		</div>
 	);
 };

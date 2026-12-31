@@ -76,6 +76,18 @@ const propsData = [
 			'Callback fired when the radio gets selected, in controlled and uncontrolled mode. Receives the change event and the new boolean value. Not fired when readOnly.',
 		default: 'undefined',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description: 'data-testid of the input.',
+		default: '-',
+	},
+	{
+		prop: 'aria-label, aria-labelledby, aria-describedby',
+		type: 'string',
+		description: 'Accessible name and description, forwarded to the control.',
+		default: '-',
+	},
 ];
 
 const RadioDoc = () => (

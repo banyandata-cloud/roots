@@ -17,6 +17,7 @@ export interface TableProps {
 	checkAsRadio?: boolean | undefined;
 	disableCheck?: ((datum: any) => boolean) | undefined;
 	hideColumnLines?: boolean;
+	dataTestId?: string | undefined;
 }
 export interface TableBodyProps extends Pick<
 	TableProps,
@@ -36,6 +37,7 @@ export interface TableBodyProps extends Pick<
 	| 'checkAsRadio'
 	| 'disableCheck'
 	| 'hideColumnLines'
+	| 'dataTestId'
 > {
 	expandable?: (params: { datum: Record<string | number, any>; index: number }) => ReactElement;
 

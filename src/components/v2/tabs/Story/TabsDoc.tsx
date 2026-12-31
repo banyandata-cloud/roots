@@ -38,6 +38,20 @@ const propsData = [
 		description: 'Custom CSS class name to apply additional styles to the Tabs container.',
 		default: 'undefined',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description:
+			'Prefix: each tab button gets <dataTestId>-<tab id>. Set dataTestId on a tab to override it.',
+		default: '-',
+	},
+	{
+		prop: 'aria-label',
+		type: 'string',
+		description:
+			'Accessible name of the tab list. Set aria-label on a tab to name an icon-only tab.',
+		default: '-',
+	},
 ];
 
 const CODE = `

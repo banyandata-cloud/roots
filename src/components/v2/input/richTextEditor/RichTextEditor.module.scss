@@ -1,0 +1,251 @@
+@use '../../styles/tokens' as tokens;
+@use '../../styles/mixins';
+
+// Size of the letters and icons in the toolbar.
+$tool-size: 1.1875rem;
+
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: tokens.$spacing-lg;
+	width: 100%;
+}
+
+.toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: tokens.$spacing-md;
+}
+
+// The tools keep the v1 editor's look: separate outlined boxes that turn solid when active.
+.item {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: tokens.$spacing-4xl;
+	height: tokens.$spacing-4xl;
+	padding: 0;
+	border: 0;
+	border-radius: tokens.$radius-xs;
+	background: transparent;
+	box-shadow: 0 0 2px tokens.$color-fg-disabled;
+	color: tokens.$color-text-primary;
+	cursor: pointer;
+	font-family: tokens.$font-family-base;
+	font-size: $tool-size;
+	line-height: 1;
+
+	svg {
+		width: $tool-size;
+		height: $tool-size;
+		color: tokens.$color-text-quanternary;
+	}
+
+	&:hover {
+		background: tokens.$color-bg-primary-hover;
+	}
+
+	&[aria-pressed='true'] {
+		background: tokens.$color-fg-primary;
+		color: tokens.$color-bg-primary;
+
+		svg {
+			color: inherit;
+		}
+	}
+
+	&:focus-visible,
+	&:has(:focus-visible) {
+		outline: 2px solid tokens.$color-fg-brand-primary;
+		outline-offset: 1px;
+	}
+}
+
+.bold {
+	font-size: tokens.$font-size-16;
+	font-weight: 700;
+}
+
+.italic {
+	font-style: italic;
+	font-weight: 300;
+}
+
+.underline {
+	text-decoration: underline;
+}
+
+.strike {
+	text-decoration: line-through;
+}
+
+.colorInput {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+// Nested, and with !important, to outrank the Dropdown's own styles.
+.toolbar .textType {
+	width: 8.25rem;
+	min-width: 0;
+
+	button {
+		border: 0 !important;
+		border-radius: tokens.$radius-xs !important;
+		background: transparent !important;
+		box-shadow: 0 0 2px tokens.$color-fg-disabled !important;
+
+		&:focus-visible {
+			outline: 2px solid tokens.$color-fg-brand-primary !important;
+			outline-offset: 1px;
+		}
+	}
+}
+
+.editor {
+	width: 100%;
+	height: 16rem;
+
+	> :global(.tiptap) {
+		height: 100%;
+		padding: tokens.$spacing-lg tokens.$spacing-xl;
+		overflow-y: auto;
+		border: 1px solid tokens.$color-border-primary;
+		border-radius: tokens.$radius-md;
+		background: tokens.$color-bg-primary;
+		color: tokens.$color-text-primary;
+		box-sizing: border-box;
+		overflow-wrap: anywhere;
+		@include tokens.text-style(body);
+		@include mixins.custom-scrollbar;
+
+		&:focus {
+			border-color: tokens.$color-border-brand;
+			outline: 1px solid tokens.$color-border-brand;
+		}
+
+		> * {
+			margin: 0;
+		}
+
+		> * + * {
+			margin-top: tokens.$spacing-md;
+		}
+
+		h1 {
+			@include tokens.text-style(heading-large, semibold);
+		}
+
+		h2 {
+			@include tokens.text-style(heading-medium, semibold);
+		}
+
+		h3 {
+			@include tokens.text-style(heading-small, semibold);
+		}
+
+		h4,
+		h5,
+		h6 {
+			@include tokens.text-style(body-large, semibold);
+		}
+
+		ul,
+		ol {
+			padding-left: tokens.$spacing-3xl;
+		}
+
+		ul {
+			list-style: disc;
+		}
+
+		ol {
+			list-style: decimal;
+		}
+
+		li > p {
+			margin: 0;
+		}
+
+		a {
+			color: tokens.$color-text-brand-tertiary;
+			text-decoration: underline;
+		}
+
+		// tiptap writes `color: inherit` inline, which is unreadable on a light highlight in the dark
+		// theme. A text colour picked by the user sits on a span around the mark and still wins.
+		mark {
+			color: tokens.$color-bg-primary-solid !important;
+		}
+
+		span > mark {
+			color: inherit !important;
+		}
+
+		blockquote {
+			padding-left: tokens.$spacing-lg;
+			border-left: 3px solid tokens.$color-border-primary;
+			color: tokens.$color-text-tertiary;
+		}
+
+		code {
+			padding: 0 tokens.$spacing-xs;
+			border-radius: tokens.$radius-xs;
+			background: tokens.$color-bg-tertiary;
+			font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+			font-size: 0.875em;
+		}
+
+		pre {
+			padding: tokens.$spacing-lg;
+			border-radius: tokens.$radius-md;
+			background: tokens.$color-bg-tertiary;
+			white-space: pre-wrap;
+
+			code {
+				padding: 0;
+			}
+		}
+
+		// Set by tiptap's placeholder extension, only while the whole document is empty.
+		> :global(.is-editor-empty):first-child::before {
+			content: attr(data-placeholder);
+			float: left;
+			height: 0;
+			color: tokens.$color-text-placeholder;
+			pointer-events: none;
+		}
+	}
+
+	&.readOnly > :global(.tiptap) {
+		background: tokens.$color-bg-secondary;
+	}
+}
+
+// The element selector outranks BaseModal's default size.
+div.linkDialog {
+	width: 30rem;
+	max-width: calc(100vw - #{tokens.$spacing-4xl});
+	height: fit-content;
+}
+
+.linkFooter {
+	display: flex;
+	justify-content: flex-end;
+	gap: tokens.$spacing-xl;
+}
+
+// TextField sizes its box to the content; here it fills the dialog.
+.linkField > div > div {
+	flex: 1;
+}

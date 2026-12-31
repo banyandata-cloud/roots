@@ -76,6 +76,13 @@ const propsData = [
 		description: 'Custom trigger renderer; a default trigger is used when omitted.',
 		default: 'undefined',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description:
+			'data-testid of the default trigger. Popover controls get <dataTestId>-<label>, e.g. -next-month, -start-date or -apply-dates.',
+		default: '-',
+	},
 ];
 
 const DatePickerDoc = () => (

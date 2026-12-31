@@ -57,6 +57,12 @@ const propsData = [
 			'Additional HTML attributes forwarded directly to the underlying anchor element.',
 		default: 'undefined',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description: 'data-testid of the anchor.',
+		default: '-',
+	},
 ];
 
 const LinkDoc = () => (

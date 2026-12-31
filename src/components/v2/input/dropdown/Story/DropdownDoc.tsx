@@ -377,6 +377,20 @@ const propsData = [
 		description: 'HTML name attribute for the dropdown.',
 		default: 'undefined',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description:
+			'data-testid of the trigger, or of the input for the search variant. Also <dataTestId>-clear, -option-<value> (-option-all for All), -key-<value>, -tag-<tag id>, -tag-<tag id>-remove and -tag-option-<value>.',
+		default: '-',
+	},
+	{
+		prop: 'aria-label, aria-labelledby, aria-describedby',
+		type: 'string',
+		description:
+			'Accessible name and description, forwarded to the control.',
+		default: '-',
+	},
 ];
 
 const dropdownOptionData = [

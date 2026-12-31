@@ -23,6 +23,10 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref) => {
 		id,
 		name,
 		onChange,
+		'aria-label': ariaLabel,
+		'aria-labelledby': ariaLabelledby,
+		'aria-describedby': ariaDescribedby,
+		dataTestId,
 	} = props;
 
 	const { current: isControlled } = useRef<boolean>(checked !== undefined);
@@ -81,6 +85,10 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>((props, ref) => {
 					readOnly={readOnly}
 					onChange={readOnly ? undefined : handleChange}
 					className={styles.input}
+					data-testid={dataTestId}
+					aria-label={ariaLabel}
+					aria-labelledby={ariaLabelledby}
+					aria-describedby={ariaDescribedby}
 					aria-checked={indeterminate ? 'mixed' : isChecked}
 				/>
 				<span className={styles.box}>

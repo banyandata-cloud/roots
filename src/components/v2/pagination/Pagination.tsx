@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useReducer, useRef, useState } from 'react';
-import { classes } from '../utils';
+import { classes, getTestId } from '../utils';
 import { Dropdown } from '../input';
 import { Button } from '../../v2/buttons';
 import type { PaginationAction, PaginationProps, PaginationState } from '../pagination/types/index';
@@ -89,6 +89,7 @@ export const Pagination = forwardRef<HTMLDivElement, PaginationProps>((props, re
 		loading,
 		dataLabel,
 		onChange,
+		dataTestId,
 	} = props;
 
 	const { totalPages = 0, currentPage = 1, step = 30, totalData = null } = paginationState;
@@ -173,6 +174,7 @@ export const Pagination = forwardRef<HTMLDivElement, PaginationProps>((props, re
 				<div className={styles['rows-per-page']}>
 					<span className={styles['rows-label']}>Rows per page :</span>
 					<Dropdown
+						dataTestId={getTestId(dataTestId, 'rows-per-page')}
 						className={classes(
 							styles['dropdown'],
 							isRowsPerPageDisabled ? styles['dropdown-disabled'] : ''
@@ -213,6 +215,7 @@ export const Pagination = forwardRef<HTMLDivElement, PaginationProps>((props, re
 							max={totalPages ?? 1}
 							value={pageInputValue}
 							aria-label='Page number'
+							data-testid={getTestId(dataTestId, 'page-number')}
 							aria-invalid={pageInputInvalid}
 							style={{ width: `${Math.max(pageInputValue.length, 1)}ch` }}
 							onChange={handlePageInputChange}
@@ -231,6 +234,7 @@ export const Pagination = forwardRef<HTMLDivElement, PaginationProps>((props, re
 						disabled={!canGoPrev}
 						onClick={() => dispatch({ type: 'PREV_PAGE' })}
 						aria-label='Previous page'
+						dataTestId={getTestId(dataTestId, 'previous-page')}
 						title={<PaginationArrowIcon direction='left' size={navigationSize} />}
 						type='button'
 					/>
@@ -240,6 +244,7 @@ export const Pagination = forwardRef<HTMLDivElement, PaginationProps>((props, re
 						disabled={!canGoNext}
 						onClick={() => dispatch({ type: 'NEXT_PAGE' })}
 						aria-label='Next page'
+						dataTestId={getTestId(dataTestId, 'next-page')}
 						title={<PaginationArrowIcon direction='right' size={navigationSize} />}
 						type='button'
 					/>

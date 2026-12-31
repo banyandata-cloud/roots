@@ -1,5 +1,5 @@
 import React, { forwardRef, useId, useState } from 'react';
-import { classes } from '../../utils';
+import { classes, getTestId } from '../../utils';
 import { Button } from '../../buttons/button';
 import { HelpIcon } from '../../icons';
 import { ErrorIcon } from '../../icons/error';
@@ -56,6 +56,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
 			autoFocus,
 			readOnly,
 			unstyled = false,
+			dataTestId,
 			...props
 		},
 		ref
@@ -189,6 +190,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
 					name={name}
 					autoComplete={autoComplete}
 					autoFocus={autoFocus}
+					data-testid={dataTestId}
 					{...props}
 				/>
 			);
@@ -239,6 +241,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
 						{leadingDropdown && (
 							<div className={styles.leadingDropdownWrapper}>
 								<Dropdown
+									dataTestId={getTestId(dataTestId, 'leading-dropdown')}
 									options={leadingDropdownOptions}
 									value={displayLeadingDropdownValue}
 									placeholder={leadingDropdownPlaceholder}
@@ -299,6 +302,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
 									name={name}
 									autoComplete={autoComplete}
 									autoFocus={autoFocus}
+									data-testid={dataTestId}
 									{...props}
 								/>
 							</div>
@@ -323,6 +327,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
 								{trailingDropdown && (
 									<div className={styles.trailingDropdown}>
 										<Dropdown
+											dataTestId={getTestId(dataTestId, 'trailing-dropdown')}
 											options={trailingDropdownOptions}
 											value={displayTrailingDropdownValue}
 											placeholder={trailingDropdownPlaceholder}
@@ -349,6 +354,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
 					{/* Trailing Button */}
 					{trailingButton && (
 						<Button
+							dataTestId={getTestId(dataTestId, 'trailing-button')}
 							title={trailingButtonText}
 							leftComponent={
 								trailingButtonIcon && TrailingButtonIconComponent

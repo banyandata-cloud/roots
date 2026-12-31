@@ -52,6 +52,13 @@ const propsData = [
 		description: 'Custom CSS class name to apply additional styles.',
 		default: '""',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description:
+			'Prefix: <dataTestId>-rows-per-page, -page-number, -previous-page and -next-page.',
+		default: '-',
+	},
 ];
 
 const PaginationDoc = () => (

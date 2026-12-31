@@ -188,6 +188,13 @@ const propsData = [
 		description: 'Called when the tag is clicked.',
 		default: 'undefined',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description:
+			'data-testid of the text input. Also <dataTestId>-checkbox and <dataTestId>-remove.',
+		default: '-',
+	},
 ];
 
 const TagDoc = () => (

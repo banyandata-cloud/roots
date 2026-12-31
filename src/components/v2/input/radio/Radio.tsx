@@ -20,6 +20,10 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>((props, ref) => {
 		name,
 		value,
 		id,
+		'aria-label': ariaLabel,
+		'aria-labelledby': ariaLabelledby,
+		'aria-describedby': ariaDescribedby,
+		dataTestId,
 	} = props;
 
 	const generatedId = useId();
@@ -47,7 +51,10 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>((props, ref) => {
 					disabled={disabled}
 					aria-readonly={readOnly || undefined}
 					aria-invalid={error ? true : undefined}
-					aria-describedby={message ? messageId : undefined}
+					data-testid={dataTestId}
+					aria-label={ariaLabel}
+					aria-labelledby={ariaLabelledby}
+					aria-describedby={classes(ariaDescribedby, message && messageId) || undefined}
 					{...(checked !== undefined && { checked })}
 					{...(defaultChecked !== undefined && { defaultChecked })}
 					onClick={readOnly ? (event) => event.preventDefault() : undefined}

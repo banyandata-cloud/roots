@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 import { Button } from '../../buttons';
 import { Dropdown } from '../../input/dropdown';
 import { Toggle } from '../../input/toggle';
+import { useDatePickerTestId } from '../testId';
 import styles from './Footer.module.scss';
 import type { FooterProps } from './types';
 
@@ -19,6 +20,7 @@ const Footer = (props: FooterProps): ReactElement => {
 		applyDisabled = false,
 		showApply = true,
 	} = props;
+	const getControlTestId = useDatePickerTestId();
 
 	return (
 		<div className={styles.root}>
@@ -28,6 +30,7 @@ const Footer = (props: FooterProps): ReactElement => {
 					variant='simple'
 					size='sm'
 					className={styles.defaultSelect}
+					dataTestId={getControlTestId('default-preset')}
 					options={defaultPresetOptions}
 					value={defaultPresetValue}
 					onChange={onDefaultPresetChange}
@@ -38,6 +41,7 @@ const Footer = (props: FooterProps): ReactElement => {
 					<div className={styles.toggleGroup}>
 						<span className={styles.toggleLabel}>24-hour</span>
 						<Toggle
+							dataTestId={getControlTestId('24-hour')}
 							size='s'
 							checked={!hour12}
 							onChange={(_event, checked) => onHour12Change(!checked)}
@@ -46,12 +50,19 @@ const Footer = (props: FooterProps): ReactElement => {
 					<span className={styles.timeZone}>Time zone: {timeZone}</span>
 				</div>
 				<div className={styles.actions}>
-					<Button variant='outlined' size='sm' title='Cancel' onClick={onCancel} />
+					<Button
+						variant='outlined'
+						size='sm'
+						title='Cancel'
+						dataTestId={getControlTestId('cancel')}
+						onClick={onCancel}
+					/>
 					{showApply && (
 						<Button
 							variant='primary'
 							size='sm'
 							title='Apply dates'
+							dataTestId={getControlTestId('apply-dates')}
 							disabled={applyDisabled}
 							onClick={onApply}
 						/>

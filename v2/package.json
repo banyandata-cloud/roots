@@ -10,6 +10,16 @@
 			"types": "./dist/esm/components/v2/index.d.ts",
 			"import": "./dist/esm/index.js",
 			"require": "./dist/cjs/index.js"
+		},
+		"./code-snippet": {
+			"types": "./dist/esm/components/v2/code-snippet.d.ts",
+			"import": "./dist/esm/code-snippet.js",
+			"require": "./dist/cjs/code-snippet.js"
+		},
+		"./rich-text-editor": {
+			"types": "./dist/esm/components/v2/rich-text-editor.d.ts",
+			"import": "./dist/esm/rich-text-editor.js",
+			"require": "./dist/cjs/rich-text-editor.js"
 		}
 	},
 	"files": [
@@ -26,9 +36,47 @@
 		"directory": "v2"
 	},
 	"peerDependencies": {
+		"@tiptap/extension-color": "^2.11.7",
+		"@tiptap/extension-highlight": "^2.11.7",
+		"@tiptap/extension-link": "^2.11.7",
+		"@tiptap/extension-placeholder": "^2.11.7",
+		"@tiptap/extension-text-align": "^2.11.7",
+		"@tiptap/extension-text-style": "^2.11.7",
+		"@tiptap/extension-underline": "^2.11.7",
+		"@tiptap/react": "^2.11.7",
+		"@tiptap/starter-kit": "^2.11.7",
 		"framer-motion": "^12.34.3",
 		"react": "^18.2.0",
 		"react-dom": "^18.2.0"
+	},
+	"peerDependenciesMeta": {
+		"@tiptap/extension-color": {
+			"optional": true
+		},
+		"@tiptap/extension-highlight": {
+			"optional": true
+		},
+		"@tiptap/extension-link": {
+			"optional": true
+		},
+		"@tiptap/extension-placeholder": {
+			"optional": true
+		},
+		"@tiptap/extension-text-align": {
+			"optional": true
+		},
+		"@tiptap/extension-text-style": {
+			"optional": true
+		},
+		"@tiptap/extension-underline": {
+			"optional": true
+		},
+		"@tiptap/react": {
+			"optional": true
+		},
+		"@tiptap/starter-kit": {
+			"optional": true
+		}
 	},
 	"dependencies": {
 		"@floating-ui/react-dom": "^1.0.0",

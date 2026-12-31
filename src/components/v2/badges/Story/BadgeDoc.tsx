@@ -158,6 +158,18 @@ const propsData = [
 		description: 'Additional CSS class name to apply to the root element.',
 		default: 'undefined',
 	},
+	{
+		prop: 'closeLabel',
+		type: 'string',
+		description: 'Accessible name of the close button. Defaults to Remove <label>.',
+		default: '-',
+	},
+	{
+		prop: 'closeTestId',
+		type: 'string',
+		description: 'data-testid of the close button.',
+		default: '-',
+	},
 ];
 
 const BadgeDoc = () => (

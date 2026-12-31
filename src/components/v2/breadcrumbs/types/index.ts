@@ -1,3 +1,5 @@
+import type { TestIdProps } from '../../utils';
+
 export type BreadcrumbSeparator = 'chevron' | 'slash';
 
 export type BreadcrumbType = 'text' | 'text-with-line' | 'button';
@@ -27,7 +29,8 @@ export interface BreadcrumbDropdownOption {
 	onClick?: () => void | undefined;
 }
 
-export interface BreadcrumbsProps {
+/** `dataTestId` is a prefix: every crumb gets `<dataTestId>-crumb-<crumb id>`. */
+export interface BreadcrumbsProps extends TestIdProps {
 	crumbs: BreadcrumbItem[];
 	type?: BreadcrumbType | undefined;
 	separator?: BreadcrumbSeparator | undefined;

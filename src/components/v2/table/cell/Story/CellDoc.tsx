@@ -129,6 +129,12 @@ const tableCellPropsData = [
 		description: 'Controls the height of each row.',
 		default: 'undefined',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description: 'Prefix: <dataTestId>-sort-<id>, -filter-<id> and -filter-<id>-clear.',
+		default: '-',
+	},
 ];
 
 const TableCellDoc = () => (

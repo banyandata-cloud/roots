@@ -1,4 +1,6 @@
-export interface RadioProps {
+import type { AriaLabelProps, TestIdProps } from '../../../utils';
+
+export interface RadioProps extends AriaLabelProps, TestIdProps {
 	label?: React.ReactNode | undefined;
 	checked?: boolean | undefined;
 	defaultChecked?: boolean | undefined;

@@ -25,6 +25,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>((props, ref) => {
 		disabled = false,
 		className = '',
 		attrs = {},
+		dataTestId,
 	} = props;
 
 	const textVariant: TextVariant =
@@ -48,6 +49,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>((props, ref) => {
 				onClick={handleClick}
 				aria-disabled={disabled}
 				tabIndex={disabled ? -1 : 0}
+				data-testid={dataTestId}
 				{...attrs}
 			>
 				{children}
@@ -71,6 +73,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>((props, ref) => {
 					onClick: handleClick,
 					'aria-disabled': disabled,
 					tabIndex: disabled ? -1 : 0,
+					'data-testid': dataTestId,
 					...attrs,
 				}}
 			>

@@ -10,6 +10,7 @@ interface GeneralPlaceholderProps {
 	description?: string | undefined;
 	onRetry?: (() => void) | undefined;
 	retryLabel?: string | undefined;
+	dataTestId?: string | undefined;
 }
 
 const General = ({
@@ -19,6 +20,7 @@ const General = ({
 	description,
 	onRetry,
 	retryLabel,
+	dataTestId,
 }: GeneralPlaceholderProps) => {
 	return (
 		<div className={classes(styles.root, className)}>
@@ -31,6 +33,7 @@ const General = ({
 					description={description}
 					onAction={onRetry}
 					actionLabel={retryLabel}
+					dataTestId={dataTestId}
 				/>
 			)}
 		</div>

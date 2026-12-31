@@ -1,4 +1,5 @@
 import type { ComponentType, ReactNode } from 'react';
+import type { TestIdProps } from '../../utils';
 import type { TabButtonBaseSize } from '../tabButtonBase/types';
 
 interface TabProps {
@@ -14,6 +15,10 @@ interface TabProps {
 	rightIcon?: ComponentType<{ className?: string | undefined }>;
 	/** Count/label shown in the tab badge (variant tabs only) */
 	badge?: ReactNode;
+	/** Accessible name; required for icon-only tabs. */
+	'aria-label'?: string | undefined;
+	/** Overrides the default `<Tabs dataTestId>-<id>`. */
+	dataTestId?: string | undefined;
 	dropdown?: boolean;
 	dropdownItems?: {
 		title: string;
@@ -25,9 +30,12 @@ export type TabDirection = 'horizontal' | 'vertical';
 
 export type TabsType = 'brand' | 'gray' | 'border' | 'minimal' | 'underline';
 
-export interface TabsProps {
+/** `dataTestId` is a prefix: every tab button gets `<dataTestId>-<tab id>`. */
+export interface TabsProps extends TestIdProps {
 	tabs: TabProps[];
 	className?: string;
+	/** Accessible name of the tab list. */
+	'aria-label'?: string | undefined;
 	selectedTab: string;
 	setSelectedTab: (id: string) => void;
 

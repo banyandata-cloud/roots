@@ -1,3 +1,4 @@
+import type { TestIdProps } from '../../../utils';
 import type { StickyType, TableProps } from '../../types';
 import type { ComponentProps, CSSProperties, ReactElement, ReactNode } from 'react';
 
@@ -7,7 +8,9 @@ export type MetaColumnIDs = '__checkbox' | '__action';
 export type TableCellSize = 'xs' | 'sm' | 'md' | 'lg' | 'auto';
 export type TableCellRadius = 'none' | 'default' | 'round' | 'ellipse';
 
-export interface TableCellProps extends Pick<TableProps, 'onSort' | 'sortValue' | 'rowHeight'> {
+/** `dataTestId` is a prefix: `<dataTestId>-sort-<id>`, `-filter-<id>` and `-filter-<id>-clear`. */
+export interface TableCellProps
+	extends Pick<TableProps, 'onSort' | 'sortValue' | 'rowHeight'>, TestIdProps {
 	id: string;
 	className?: string | undefined;
 	size?: TableCellSize;

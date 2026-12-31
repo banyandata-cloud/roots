@@ -21,6 +21,8 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
 			color = 'gray',
 			size = 'sm',
 			onClose,
+			closeLabel,
+			closeTestId,
 			dot = false,
 			dotColor = DEFAULT_ICON_COLOR,
 			arrow = false,
@@ -87,7 +89,8 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
 				{onClose && (
 					<button
 						type='button'
-						aria-label={`Remove ${label || 'badge'}`}
+						aria-label={closeLabel ?? `Remove ${label || 'badge'}`}
+						data-testid={closeTestId}
 						className={styles.badge__closer}
 						onClick={onClose}
 					>

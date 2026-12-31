@@ -179,6 +179,13 @@ const propsData = [
 		description: 'Custom CSS class name to apply additional styles to the table container.',
 		default: 'undefined',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description:
+			'Prefix: <dataTestId>-checkbox-<row key> or -radio-<row key> (-header for the header checkbox), -expand-<row key>, -sort-<column id>, -filter-<column id>, -empty-action and the pagination ids. Not passed to custom cells.',
+		default: '-',
+	},
 ];
 
 const columnTypeData = [

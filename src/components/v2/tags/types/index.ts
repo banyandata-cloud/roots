@@ -1,9 +1,11 @@
 import type { ChangeEvent, ReactNode } from 'react';
+import type { TestIdProps } from '../../utils';
 import type { IndicatorType } from '../assets/Indicator/types/index';
 
 export type TagSize = 'sm' | 'md' | 'lg';
 
-export interface TagProps {
+/** `dataTestId` lands on the text input; the checkbox and close button get a suffixed id. */
+export interface TagProps extends TestIdProps {
 	label?: string | undefined;
 	size?: TagSize | undefined;
 	/** Shows the close button; use `onClose` to react to it. */

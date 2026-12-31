@@ -3,6 +3,7 @@ import type { ComponentType, SVGProps } from 'react';
 import { classes } from '../../utils';
 import { Tooltip } from '../../tooltip';
 import { CalendarIcon, ClockIcon, TimeRangeIcon } from '../icons';
+import { useDatePickerTestId } from '../testId';
 import type { SingleTimeMode } from '../types';
 import styles from './TimeModeSwitch.module.scss';
 import type { TimeModeSwitchProps } from './types';
@@ -20,6 +21,7 @@ const SEGMENTS: {
 /** C12 Time-mode switch: single-date mode only. Chooses Whole day / Particular time / Time range. */
 const TimeModeSwitch = (props: TimeModeSwitchProps): ReactElement => {
 	const { value, onChange, disabled = false } = props;
+	const getControlTestId = useDatePickerTestId();
 
 	return (
 		<div className={styles.root}>
@@ -30,6 +32,7 @@ const TimeModeSwitch = (props: TimeModeSwitchProps): ReactElement => {
 						className={classes(styles.segment, value === mode && styles.selected)}
 						aria-pressed={value === mode}
 						aria-label={label}
+						data-testid={getControlTestId(label)}
 						disabled={disabled}
 						onClick={() => onChange(mode)}
 					>

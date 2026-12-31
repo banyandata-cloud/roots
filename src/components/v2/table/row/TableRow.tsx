@@ -6,7 +6,7 @@ import {
 	type ReactElement,
 	type ReactNode,
 } from 'react';
-import { classes } from '../../utils';
+import { classes, getTestId } from '../../utils';
 import { Checkbox } from '../../checkbox';
 import { Radio } from '../../input';
 import { TableCell } from '../cell';
@@ -31,6 +31,7 @@ interface TableRowProps extends Pick<
 	| 'checkAsRadio'
 	| 'disableCheck'
 	| 'hideColumnLines'
+	| 'dataTestId'
 > {
 	tableData?: Record<string, unknown>[] | undefined;
 	expandable?:
@@ -62,9 +63,12 @@ const TableRow = forwardRef((props: TableRowProps, ref: ForwardedRef<HTMLTableRo
 		checkAsRadio,
 		disableCheck,
 		hideColumnLines,
+		dataTestId,
 	} = props;
 
 	const { sortValue, onSort } = props;
+
+	const rowTestIdKey = type === 'header' ? 'header' : (datum[uniqueKey] ?? _index);
 
 	const [expanded, setExpanded] = useState<boolean>(false);
 
@@ -119,6 +123,7 @@ const TableRow = forwardRef((props: TableRowProps, ref: ForwardedRef<HTMLTableRo
 			if (type !== 'header' && checkAsRadio) {
 				checkControl = (
 					<Radio
+						dataTestId={getTestId(dataTestId, 'radio', rowTestIdKey)}
 						onChange={() => {
 							if (existingInChecked) {
 								setCheckedRows([]);
@@ -136,6 +141,11 @@ const TableRow = forwardRef((props: TableRowProps, ref: ForwardedRef<HTMLTableRo
 			} else {
 				checkControl = (
 					<Checkbox
+						dataTestId={getTestId(
+							dataTestId,
+							checkAsRadio ? 'radio' : 'checkbox',
+							rowTestIdKey
+						)}
 						indeterminate={indeterminate}
 						onChange={() => {
 							if (type === 'header') {
@@ -197,6 +207,7 @@ const TableRow = forwardRef((props: TableRowProps, ref: ForwardedRef<HTMLTableRo
 						className={styles['expand-toggle']}
 						aria-label={expanded ? 'Collapse row' : 'Expand row'}
 						aria-expanded={expanded}
+						data-testid={getTestId(dataTestId, 'expand', rowTestIdKey)}
 						disabled={!Expandable({ datum, index: _index })}
 						onClick={(event: MouseEvent<HTMLButtonElement>) => {
 							event.stopPropagation();
@@ -215,8 +226,11 @@ const TableRow = forwardRef((props: TableRowProps, ref: ForwardedRef<HTMLTableRo
 				</>
 			) : null;
 
-		const { hideColumnLines: hideColumnLinesProp, ...cellPropsWithoutHideColumnLines } =
-			cellProps;
+		const {
+			hideColumnLines: hideColumnLinesProp,
+			dataTestId: dataTestIdProp,
+			...cellPropsWithoutHideColumnLines
+		} = cellProps;
 
 		const getCustomCell = customCells?.[type];
 		const CustomCell = typeof getCustomCell === 'function' ? getCustomCell()[item.id] : null;
@@ -239,6 +253,7 @@ const TableRow = forwardRef((props: TableRowProps, ref: ForwardedRef<HTMLTableRo
 			<TableCell
 				key={item.id}
 				{...cellPropsWithoutHideColumnLines}
+				dataTestId={dataTestId}
 				tabIndex={-1}
 				id={item.id}
 				_index={_index}

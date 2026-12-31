@@ -1,4 +1,5 @@
 import type { ComponentType, CSSProperties, FC, ReactElement, ReactNode } from 'react';
+import type { TestIdProps } from '../../utils';
 import type { TableCellProps } from '../cell/types';
 
 export type RowHeight = 'sm' | 'md' | 'lg';
@@ -52,7 +53,12 @@ export interface CustomCells {
 	body?: () => Partial<Record<string, FC<TableCellProps>>>;
 }
 
-export interface TableProps {
+/**
+ * `dataTestId` is a prefix for the built-in controls: `-checkbox-<row key>` or `-radio-<row key>`
+ * (`-header` for select all), `-expand-<row key>`, `-sort-<column id>`, `-filter-<column id>`,
+ * `-empty-action` and the pagination ids. Custom cells do not receive it.
+ */
+export interface TableProps extends TestIdProps {
 	className?: string | undefined;
 	headerData: TableColumn[];
 	tableData?: Record<string, unknown>[] | undefined;

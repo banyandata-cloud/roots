@@ -21,6 +21,7 @@ const TableBody = (props: TableBodyProps) => {
 		checkAsRadio,
 		disableCheck,
 		hideColumnLines,
+		dataTestId,
 	} = props;
 
 	const listRef = useRef<(HTMLTableRowElement | null)[]>([]);
@@ -75,6 +76,7 @@ const TableBody = (props: TableBodyProps) => {
 							uniqueKey,
 							checkAsRadio,
 							disableCheck,
+							dataTestId,
 							...(hideColumnLines !== undefined && {
 								hideColumnLines: hideColumnLines!,
 							}),

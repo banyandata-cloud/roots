@@ -8,6 +8,10 @@ import type { TabButtonBaseType } from './tabButtonBase/types';
 import listStyles from './TabList.module.scss';
 import type { TabsProps, TabsType } from './types';
 
+// The tab id is used as is: consumers' test ids are keyed off `<prefix>-<tab id>`.
+const getTabTestId = (tab: TabsProps['tabs'][number], prefix: string | undefined) =>
+	tab.dataTestId ?? (prefix ? `${prefix}-${tab.id}` : undefined);
+
 const buttonTypes: Record<TabsType, TabButtonBaseType> = {
 	brand: 'button-brand',
 	gray: 'button-gray',
@@ -27,6 +31,8 @@ const VariantTabs = (props: TabsProps & { type: TabsType }): ReactElement => {
 		size = 'sm',
 		fullWidth = false,
 		children = null,
+		dataTestId,
+		'aria-label': ariaLabel,
 	} = props;
 
 	const vertical = direction === 'vertical';
@@ -63,6 +69,7 @@ const VariantTabs = (props: TabsProps & { type: TabsType }): ReactElement => {
 		<div className={classes(vertical ? listStyles.row : '', className)}>
 			<div
 				role='tablist'
+				aria-label={ariaLabel}
 				aria-orientation={direction}
 				className={classes(
 					listStyles.list,
@@ -97,6 +104,8 @@ const VariantTabs = (props: TabsProps & { type: TabsType }): ReactElement => {
 						return (
 							<div key={id} className={listStyles.dropdown}>
 								<Dropdown
+									dataTestId={getTabTestId(tab, dataTestId)}
+									aria-label={tab['aria-label']}
 									variant='borderless'
 									size='sm'
 									value={selectedTab}
@@ -120,6 +129,8 @@ const VariantTabs = (props: TabsProps & { type: TabsType }): ReactElement => {
 								tabRefs.current[index] = element;
 							}}
 							id={`${instanceId}-tab-${id}`}
+							data-testid={getTabTestId(tab, dataTestId)}
+							aria-label={tab['aria-label']}
 							aria-controls={panelId}
 							tabIndex={index === rovingIndex ? 0 : -1}
 							size={size}
@@ -186,6 +197,8 @@ const LegacyTabs = (props: TabsProps): ReactElement => {
 		setSelectedTab,
 		direction = 'horizontal',
 		children = null,
+		dataTestId,
+		'aria-label': ariaLabel,
 	} = props;
 
 	const vertical = direction === 'vertical';
@@ -242,7 +255,11 @@ const LegacyTabs = (props: TabsProps): ReactElement => {
 				className
 			)}
 		>
-			<div className={vertical ? styles.vertical : styles.tabs}>
+			<div
+				role={ariaLabel ? 'group' : undefined}
+				aria-label={ariaLabel}
+				className={vertical ? styles.vertical : styles.tabs}
+			>
 				{tabs.map((tab, index) => {
 					const isActive = tab.id === selectedTab;
 					const {
@@ -290,6 +307,8 @@ const LegacyTabs = (props: TabsProps): ReactElement => {
 							{dropdown ? (
 								<div className={styles['dropdown-slot']}>
 									<Dropdown
+										dataTestId={getTabTestId(tab, dataTestId)}
+										aria-label={tab['aria-label']}
 										variant='borderless'
 										size='sm'
 										className={classes(
@@ -310,6 +329,8 @@ const LegacyTabs = (props: TabsProps): ReactElement => {
 								</div>
 							) : (
 								<Button
+									dataTestId={getTabTestId(tab, dataTestId)}
+									aria-label={tab['aria-label']}
 									size='auto'
 									radius='none'
 									key={id}

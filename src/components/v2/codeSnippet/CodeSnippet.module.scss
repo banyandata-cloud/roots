@@ -1,0 +1,177 @@
+@use '../styles/tokens' as tokens;
+@use '../styles/mixins';
+
+.root {
+	position: relative;
+	overflow: hidden;
+	border: 1px solid tokens.$color-border-secondary;
+	border-radius: tokens.$radius-md;
+	background: tokens.$color-bg-secondary;
+	color: tokens.$color-text-secondary;
+}
+
+.pre {
+	margin: 0;
+	padding: tokens.$spacing-lg tokens.$spacing-xl;
+	overflow: auto;
+	@include mixins.custom-scrollbar;
+}
+
+// Keeps the first lines clear of the copy button.
+.withCopy .pre {
+	padding-right: tokens.$spacing-6xl;
+}
+
+.code {
+	@include tokens.text-style(code);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	tab-size: 4;
+}
+
+.numbered {
+	counter-reset: line;
+
+	.line {
+		position: relative;
+		display: block;
+		padding-left: tokens.$spacing-5xl;
+		// An empty line has no content to give it a height.
+		min-height: 1lh;
+
+		&::before {
+			counter-increment: line;
+			content: counter(line);
+			position: absolute;
+			left: 0;
+			width: tokens.$spacing-3xl;
+			text-align: right;
+			color: tokens.$color-text-quanternary;
+			-webkit-user-select: none;
+			user-select: none;
+		}
+	}
+}
+
+.copy {
+	position: absolute;
+	top: tokens.$spacing-sm;
+	right: tokens.$spacing-sm;
+	display: flex;
+	align-items: center;
+	gap: tokens.$spacing-xs;
+	opacity: 0;
+	transition: opacity 150ms ease;
+
+	&[data-status='copied'],
+	&[data-status='failed'] {
+		opacity: 1;
+	}
+
+	// Touch screens have no hover to reveal the button.
+	@media (hover: none) {
+		opacity: 1;
+	}
+}
+
+.root:hover .copy,
+.root:focus-within .copy {
+	opacity: 1;
+}
+
+.status {
+	padding: 0 tokens.$spacing-xs;
+	border-radius: tokens.$radius-xs;
+	background: tokens.$color-bg-secondary;
+	color: tokens.$color-text-tertiary;
+	@include tokens.text-style(body-small, medium);
+
+	&:empty {
+		padding: 0;
+	}
+}
+
+.copyButton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: tokens.$spacing-4xl;
+	height: tokens.$spacing-4xl;
+	padding: 0;
+	border: 1px solid tokens.$color-border-primary;
+	border-radius: tokens.$radius-sm;
+	background: tokens.$color-bg-primary;
+	color: tokens.$color-fg-tertiary;
+	cursor: pointer;
+
+	&:hover {
+		background: tokens.$color-bg-primary-hover;
+		color: tokens.$color-fg-tertiary-hover;
+	}
+
+	&:focus-visible {
+		outline: 2px solid tokens.$color-fg-brand-primary;
+		outline-offset: 1px;
+	}
+
+	svg {
+		width: tokens.$spacing-xl;
+		height: tokens.$spacing-xl;
+	}
+}
+
+// Prism token types. Nested tokens inherit unless their own type is listed here.
+.comment,
+.prolog,
+.doctype,
+.cdata,
+.punctuation,
+.operator {
+	color: tokens.$color-text-tertiary;
+}
+
+.comment {
+	font-style: italic;
+}
+
+.property,
+.tag,
+.key,
+.selector {
+	color: tokens.$color-utility-brand-700;
+}
+
+.string,
+.char,
+.attr-value,
+.inserted {
+	color: tokens.$color-utility-success-700;
+}
+
+.number,
+.boolean,
+.null,
+.constant,
+.symbol {
+	color: tokens.$color-utility-warning-700;
+}
+
+.keyword,
+.atrule,
+.important {
+	color: tokens.$color-utility-purple-700;
+}
+
+.function,
+.class-name,
+.builtin,
+.attr-name {
+	color: tokens.$color-utility-indigo-700;
+}
+
+.variable,
+.regex,
+.deleted {
+	color: tokens.$color-utility-pink-700;
+}

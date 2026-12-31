@@ -1,4 +1,6 @@
+import * as codeSnippet from './code-snippet';
 import * as v2 from './index';
+import * as richTextEditor from './rich-text-editor';
 
 // Icons live in icons/ (and each component's assets/) for internal use only; the package does
 // not expose them to consuming apps.
@@ -25,5 +27,12 @@ describe('v2 public API', () => {
 				expect(v2).toHaveProperty(name);
 			}
 		);
+	});
+
+	test('exports the components with large libraries from their own entry points only', () => {
+		expect(Object.keys(codeSnippet)).toEqual(['CodeSnippet']);
+		expect(Object.keys(richTextEditor)).toEqual(['RichTextEditor']);
+		expect(v2).not.toHaveProperty('CodeSnippet');
+		expect(v2).not.toHaveProperty('RichTextEditor');
 	});
 });

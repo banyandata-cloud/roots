@@ -18,6 +18,10 @@ export interface BadgeProps {
 	color?: BadgeColor | undefined;
 	size?: BadgeSize | undefined;
 	onClose?: ((e: React.MouseEvent) => void) | undefined;
+	/** Accessible name of the close button; defaults to `Remove <label>`. */
+	closeLabel?: string | undefined;
+	/** `data-testid` of the close button. */
+	closeTestId?: string | undefined;
 	dot?: boolean | undefined;
 	dotColor?: string | undefined;
 	arrow?: boolean | undefined;

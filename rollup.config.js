@@ -9,6 +9,13 @@ import pluginStyles from 'rollup-plugin-styles';
 import { visualizer } from 'rollup-plugin-visualizer';
 import packageJson from './package.json';
 
+// Every key is a public entry point; keep it in sync with `exports` in v2/package.json.
+const V2_INPUT = {
+	index: 'src/components/v2/index.ts',
+	'code-snippet': 'src/components/v2/code-snippet.ts',
+	'rich-text-editor': 'src/components/v2/rich-text-editor.ts',
+};
+
 export default [
 	// Main package ESM build
 	{
@@ -135,12 +142,13 @@ export default [
 	},
 	// V2 package ESM build (published separately from ./v2)
 	{
-		input: 'src/components/v2/index.ts',
+		input: V2_INPUT,
 		output: {
-			file: 'v2/dist/esm/index.js',
+			dir: 'v2/dist/esm',
 			format: 'esm',
 			sourcemap: true,
-			inlineDynamicImports: true,
+			entryFileNames: '[name].js',
+			chunkFileNames: 'shared/[name].js',
 		},
 		external: [
 			'react',
@@ -199,12 +207,13 @@ export default [
 	},
 	// V2 package CJS build (published separately from ./v2)
 	{
-		input: 'src/components/v2/index.ts',
+		input: V2_INPUT,
 		output: {
-			file: 'v2/dist/cjs/index.js',
+			dir: 'v2/dist/cjs',
 			format: 'cjs',
 			sourcemap: true,
-			inlineDynamicImports: true,
+			entryFileNames: '[name].js',
+			chunkFileNames: 'shared/[name].js',
 		},
 		external: [
 			'react',

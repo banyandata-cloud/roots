@@ -264,6 +264,19 @@ const propsData = [
 			'Renders a plain unstyled input element, bypassing all wrapper markup and styles.',
 		default: 'false',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description:
+			'data-testid of the input. Built-in controls get <dataTestId>-trailing-button, -leading-dropdown and -trailing-dropdown.',
+		default: '-',
+	},
+	{
+		prop: 'aria-label, aria-labelledby, aria-describedby',
+		type: 'string',
+		description: 'Accessible name and description, forwarded to the control.',
+		default: '-',
+	},
 ];
 
 const TextFieldDoc = () => (

@@ -6,7 +6,7 @@ import {
 	type ForwardedRef,
 	type ReactElement,
 } from 'react';
-import { classes } from '../../utils';
+import { classes, getTestId } from '../../utils';
 import { TableBody } from '../body';
 import { TableHeader } from '../header';
 import { NoDataPlaceHolder } from '../placeholders/general';
@@ -36,6 +36,7 @@ interface BaseTableProps extends Pick<
 	| 'checkAsRadio'
 	| 'disableCheck'
 	| 'hideColumnLines'
+	| 'dataTestId'
 > {
 	expandable?:
 		| ((params: { datum: Record<number, unknown>; index: number | undefined }) => ReactElement)
@@ -68,6 +69,7 @@ const BaseTable = forwardRef(
 			disableCheck,
 			defaultCheckedRows,
 			hideColumnLines,
+			dataTestId,
 		}: BaseTableProps,
 		ref: ForwardedRef<HTMLTableElement>
 	): ReactElement => {
@@ -101,6 +103,7 @@ const BaseTable = forwardRef(
 			uniqueKey,
 			checkAsRadio,
 			disableCheck,
+			dataTestId,
 			...(hideColumnLines !== undefined && {
 				hideColumnLines,
 			}),
@@ -134,6 +137,7 @@ const BaseTable = forwardRef(
 						description={emptyDescription}
 						onRetry={onRetry}
 						retryLabel={retryLabel}
+						dataTestId={getTestId(dataTestId, 'empty')}
 					/>
 				) : (
 					<TableBody

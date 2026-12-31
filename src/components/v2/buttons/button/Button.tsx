@@ -1,5 +1,5 @@
 import { forwardRef, type MouseEvent } from 'react';
-import { classes } from '../../utils';
+import { classes, pickAriaProps } from '../../utils';
 import styles from './Button.module.scss';
 import type { ButtonProps } from './types';
 
@@ -17,7 +17,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
 		blurOnClick = true,
 		id,
 		type = 'submit',
-		'aria-label': ariaLabel,
+		role,
+		dataTestId,
 	} = props;
 
 	const isIconOnly = !title && !!LeftComponent;
@@ -41,7 +42,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
 			ref={ref}
 			type={type}
 			id={id}
-			aria-label={ariaLabel}
+			role={role}
+			data-testid={dataTestId}
+			{...pickAriaProps(props)}
 			disabled={disabled}
 			onClick={handleClick}
 			data-elem='base-cell'

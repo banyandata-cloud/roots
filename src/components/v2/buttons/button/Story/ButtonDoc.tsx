@@ -83,6 +83,24 @@ const propsData = [
 		description: 'If true, the button will lose focus after being clicked.',
 		default: 'true',
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description: 'data-testid of the button element.',
+		default: '-',
+	},
+	{
+		prop: 'aria-*',
+		type: 'string',
+		description: 'Every aria attribute is forwarded to the button element.',
+		default: '-',
+	},
+	{
+		prop: 'role',
+		type: 'string',
+		description: 'ARIA role of the button element, e.g. tab.',
+		default: '-',
+	},
 ];
 
 const ButtonDoc = () => (

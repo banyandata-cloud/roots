@@ -47,6 +47,7 @@ const Table = ({
 	hideColumnLines = false,
 	disableCheck,
 	defaultCheckedRows,
+	dataTestId,
 }: TableProps): ReactElement => {
 	const ref = useRef<HTMLTableElement | null>(null);
 	const paginationRef = useRef<HTMLDivElement | null>(null);
@@ -183,6 +184,7 @@ const Table = ({
 					checkAsRadio,
 					disableCheck,
 					hideColumnLines,
+					dataTestId,
 					...(defaultCheckedRows !== undefined && { defaultCheckedRows }),
 				}}
 				loading={loading}
@@ -192,6 +194,7 @@ const Table = ({
 				<Pagination
 					className={classes(styles.pagination, floating ? styles.floating : '')}
 					ref={paginationRef}
+					dataTestId={dataTestId}
 					paginationState={paginationState}
 					paginationDispatch={paginationDispatch}
 					onChange={handlePaginationChange}

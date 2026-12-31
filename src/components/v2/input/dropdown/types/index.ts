@@ -1,4 +1,5 @@
 import React from 'react';
+import type { AriaLabelProps, TestIdProps } from '../../../utils';
 
 export interface DropdownRef {
 	focus: () => void;
@@ -28,7 +29,8 @@ export interface DataLabel {
 	plural: string;
 }
 
-export interface DropdownProps {
+/** `dataTestId` and the aria props land on the trigger button, or on the input when searching. */
+export interface DropdownProps extends AriaLabelProps, TestIdProps {
 	// Content props
 	label?: string | undefined;
 	placeholder?: string | undefined;

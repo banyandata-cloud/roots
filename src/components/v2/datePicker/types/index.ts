@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import type { TestIdProps } from '../../utils';
 
 export type DatePickerMode = 'single' | 'range';
 
@@ -28,7 +29,11 @@ export interface DatePickerValue {
 	timeMode?: SingleTimeMode | undefined;
 }
 
-export interface DatePickerProps {
+/**
+ * `dataTestId` lands on the default trigger and prefixes every control in the popover with its
+ * label, e.g. `<dataTestId>-next-month` or `<dataTestId>-apply-dates`.
+ */
+export interface DatePickerProps extends TestIdProps {
 	/** One date or a range. Fixed per page. */
 	mode?: DatePickerMode | undefined;
 	/** Shows the time controls. */

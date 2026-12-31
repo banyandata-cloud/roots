@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactElement } from 'react';
 import { classes } from '../../utils';
 import { CloseIcon } from '../icons';
+import { useDatePickerTestId } from '../testId';
 import { formatDateLabel, isFutureDisabled, parseRangeText, parseTypedDate } from '../utils';
 import styles from './DateField.module.scss';
 import type { DateFieldProps } from './types';
@@ -21,6 +22,7 @@ const ROLE_PLACEHOLDERS: Record<DateFieldProps['role'], string> = {
 const DateField = (props: DateFieldProps): ReactElement => {
 	const { role, date, onChangeDate, onClear, onPasteRange, future, now, error, children, fill } =
 		props;
+	const getControlTestId = useDatePickerTestId();
 
 	const [draft, setDraft] = useState(() => (date ? formatDateLabel(date) : ''));
 	const [localError, setLocalError] = useState<string | null>(null);
@@ -74,6 +76,7 @@ const DateField = (props: DateFieldProps): ReactElement => {
 					value={draft}
 					placeholder={ROLE_PLACEHOLDERS[role]}
 					aria-label={label}
+					data-testid={getControlTestId(label)}
 					onChange={(event) => setDraft(event.target.value)}
 					onBlur={() => commit(draft)}
 					onKeyDown={(event) => {
@@ -88,6 +91,7 @@ const DateField = (props: DateFieldProps): ReactElement => {
 						type='button'
 						className={styles.clear}
 						aria-label={`Clear ${label.toLowerCase()}`}
+						data-testid={getControlTestId('clear', label)}
 						onClick={onClear}
 					>
 						<CloseIcon />

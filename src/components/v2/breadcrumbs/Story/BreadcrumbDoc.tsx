@@ -69,6 +69,12 @@ const propsData = [
 		description: 'Additional CSS class applied to the breadcrumb container.',
 		default: "''",
 	},
+	{
+		prop: 'dataTestId',
+		type: 'string',
+		description: 'Prefix: each crumb gets <dataTestId>-crumb-<crumb id>.',
+		default: '-',
+	},
 ];
 
 const breadcrumbItemData = [

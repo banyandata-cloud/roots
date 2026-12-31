@@ -1,4 +1,5 @@
 import React from 'react';
+import type { AriaLabelProps, TestIdProps } from '../../../utils';
 
 export interface DropdownOption {
 	value: string;
@@ -6,7 +7,7 @@ export interface DropdownOption {
 	icon?: React.ComponentType<any> | undefined;
 }
 
-export interface TextFieldProps {
+export interface TextFieldProps extends AriaLabelProps, TestIdProps {
 	// Content props
 	label?: string;
 	placeholder?: string;

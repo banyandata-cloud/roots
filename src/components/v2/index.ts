@@ -1,4 +1,6 @@
 // V2 Components exports
+// CodeSnippet and RichTextEditor have their own entry points (code-snippet.ts, rich-text-editor.ts):
+// their libraries are too large to load on every page of an app.
 export * from './accordion';
 export * from './alert';
 export * from './badges';

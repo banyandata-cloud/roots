@@ -1,4 +1,5 @@
 import type { ChangeEvent, ReactNode } from 'react';
+import type { AriaLabelProps, TestIdProps } from '../../utils';
 
 export type CheckboxSize = 'sm' | 'md' | 'lg' | 'xlg' | 'table';
 export type CheckboxState =
@@ -11,7 +12,7 @@ export type CheckboxState =
 	| 'warning';
 export type CheckboxValue = 'checked' | 'unchecked' | 'indeterminate';
 
-export interface CheckboxProps {
+export interface CheckboxProps extends AriaLabelProps, TestIdProps {
 	className?: string | undefined;
 	size?: CheckboxSize;
 	checked?: boolean;

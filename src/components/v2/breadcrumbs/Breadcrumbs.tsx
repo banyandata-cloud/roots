@@ -75,6 +75,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 	className = '',
 	activeIndex,
 	showHomeIcon = true,
+	dataTestId,
 }) => {
 	const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
 	const [focusedId, setFocusedId] = useState<string | null>(null);
@@ -118,6 +119,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 		>
 			{crumbs.map((crumb, index) => {
 				const crumbId = crumb.id ?? `crumb-${index}`;
+				const crumbTestId = dataTestId ? `${dataTestId}-crumb-${crumbId}` : undefined;
 				const isFirst = index === 0;
 				const isHomeIcon = isFirst && showHomeIcon;
 				const isLast = index === crumbs.length - 1;
@@ -211,6 +213,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 										disabled={crumb.isDisabled ?? false}
 										className={breadcrumbBtnClass}
 										attrs={{ id: crumbId }}
+										dataTestId={crumbTestId}
 									>
 										<span className={styles.iconWrapper}>
 											<BreadcrumbsHome color={iconColor} />
@@ -220,6 +223,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 									<span className={styles.iconCrumbWrapper}>
 										<Button
 											id={crumbId}
+											dataTestId={crumbTestId}
 											type='button'
 											variant='unstyled'
 											className={breadcrumbBtnClass}
@@ -247,6 +251,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 												breadcrumbBtnClass,
 												isActive ? styles.activeLink : ''
 											)}
+											dataTestId={crumbTestId}
 											attrs={{
 												id: crumbId,
 												onFocus: focusHandlers.onFocus,
@@ -269,6 +274,7 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 									) : (
 										<Button
 											id={crumbId}
+											dataTestId={crumbTestId}
 											type='button'
 											variant='unstyled'
 											className={classes(

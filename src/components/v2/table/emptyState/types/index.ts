@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
+import type { TestIdProps } from '../../../utils';
 
-export interface EmptyStateProps {
+/** `dataTestId` is a prefix: the action button gets `<dataTestId>-action`. */
+export interface EmptyStateProps extends TestIdProps {
 	className?: string;
 	title?: ReactNode;
 	description?: ReactNode;

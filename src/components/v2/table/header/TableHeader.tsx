@@ -21,6 +21,7 @@ interface TableHeaderProps extends Pick<
 	| 'checkAsRadio'
 	| 'disableCheck'
 	| 'hideColumnLines'
+	| 'dataTestId'
 > {
 	expandable?:
 		| ((params: { datum: Record<string, unknown>; index: number | undefined }) => ReactElement)
@@ -45,6 +46,7 @@ const TableHeader = ({
 	checkAsRadio,
 	disableCheck,
 	hideColumnLines,
+	dataTestId,
 }: TableHeaderProps): ReactElement => {
 	return (
 		<thead data-elem='table-header' className={styles.root}>
@@ -64,6 +66,7 @@ const TableHeader = ({
 				uniqueKey={uniqueKey ?? ''}
 				checkAsRadio={checkAsRadio}
 				disableCheck={disableCheck}
+				dataTestId={dataTestId}
 				{...(hideColumnLines !== undefined && { hideColumnLines: hideColumnLines! })}
 				datum={{
 					header: '__table_header__',
